@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+/* Enable class-based dark mode for `next-themes` (`attribute="class"`). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme tokens (vgil.fr inspired: off-white canvas, near-black ink, indigo accent) */
+:root {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f7;
+  --foreground: #0b0c10;
+  --muted-foreground: #525560;
+  --border: #e4e5ea;
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-foreground: #ffffff;
+  --accent-text: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-glow: rgba(79, 70, 229, 0.18);
+
+  --card-shadow:
+    0 1px 2px rgba(11, 12, 16, 0.04),
+    0 10px 28px -14px rgba(11, 12, 16, 0.08);
+}
+
+/* Dark theme tokens (rathodram.pages.dev inspired: #07080c canvas, soft white ink, glowing accent) */
+.dark {
+  --background: #07080c;
+  --surface: #0e1017;
+  --surface-muted: #161924;
+  --foreground: #f3f4f6;
+  --muted-foreground: #9ca3af;
+  --border: rgba(255, 255, 255, 0.09);
+
+  /* #5249e8 ensures >= 6:1 contrast with white button text; #818cf8 ensures >= 6.3:1 on dark surfaces */
+  --accent: #5249e8;
+  --accent-hover: #4f46e5;
+  --accent-foreground: #ffffff;
+  --accent-text: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-glow: rgba(99, 102, 241, 0.34);
+
+  --card-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 16px 36px -16px rgba(0, 0, 0, 0.75);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
